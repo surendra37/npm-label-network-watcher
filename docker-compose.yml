@@ -1,0 +1,10 @@
+services:
+  npm-label-watcher:
+    build: .
+    container_name: npm-label-watcher
+    restart: unless-stopped
+    environment:
+      - TARGET_CONTAINER=${TARGET_CONTAINER:-nginx-proxy-manager}
+      - LABEL_KEY=${LABEL_KEY:-npm.connect}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
